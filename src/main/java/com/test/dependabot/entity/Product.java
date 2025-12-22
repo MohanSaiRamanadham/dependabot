@@ -25,7 +25,6 @@ public class Product {
     public String getName() { return name; }
     public BigDecimal getPrice() { return price; }
     public Long getVersion() { return version; }
-
     public void setName(String name) { this.name = name; }
     public void setPrice(BigDecimal price) { this.price = price; }
 }
