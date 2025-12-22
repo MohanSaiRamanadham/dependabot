@@ -1,0 +1,41 @@
+Sql Queries:
+------------
+CREATE DATABASE IF NOT EXISTS min_crud
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE min_crud;
+
+CREATE TABLE IF NOT EXISTS products (
+  id BIGINT NOT NULL AUTO_INCREMENT,
+  name VARCHAR(120) NOT NULL,
+  price DECIMAL(12,2) NOT NULL,
+  version BIGINT,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB;
+
+Api endpoints:
+---------------
+1) List products:   GET http://localhost:8080/api/products
+Examples:
+    /api/products
+    /api/products?q=pen
+
+2) Get a product by id      GET http://localhost:8080/api/products/{id}
+Example:
+    /api/products/1
+
+3) Create a product:    POST http://localhost:8080/api/products    Headers:Content-Type: application/json
+    Body:
+    {
+      "name": "Pen",
+      "price": 10.50
+    }
+ 4) Update a product: PUT http://localhost:8080/api/products/{id}     Headers: Content-Type: application/json
+ Body (required)
+ {
+   "name": "Pen - Blue",
+   "price": 12.00
+ }
+
+ 5) Delete a product: DELETE http://localhost:8080/api/products/{id}
