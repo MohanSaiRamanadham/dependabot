@@ -6,6 +6,8 @@ import com.test.dependabot.entity.Product;
 import com.test.dependabot.entity.ProductDto;
 import com.test.dependabot.service.ProductService;
 import jakarta.validation.Valid;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
 
@@ -15,6 +17,7 @@ import java.util.List;
 @RequestMapping("/api/products")
 public class ProductController {
     private final ProductService service;
+    private static final Logger logger = LogManager.getLogger(ProductController.class);
 
     public ProductController(ProductService service) {
         this.service = service;
@@ -22,6 +25,7 @@ public class ProductController {
 
     @GetMapping
     public List<Product> list(@RequestParam(required = false) String q) {
+        logger.info("User provided: {}", q);
         return service.searchByName(q);
     }
 
